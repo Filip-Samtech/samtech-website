@@ -1,0 +1,65 @@
+---
+import type { CaseSection } from '../data/customerCases';
+
+interface Props {
+  sections: CaseSection[];
+}
+
+const { sections } = Astro.props;
+---
+
+<div class="case-editorial">
+  {sections.map((section) => (
+    <section class:list={['editorial-section', `editorial-${section.layout}`]} aria-labelledby={section.id}>
+      <div class="editorial-copy">
+        <p class="editorial-eyebrow">{section.eyebrow}</p>
+        <h4 id={section.id}>{section.heading}</h4>
+        <div class="editorial-paragraphs">
+          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+
+      <div class="editorial-images">
+        {section.images.map((image) => (
+          <figure>
+            <img
+              src={`${image.src}-1536.webp`}
+              srcset={`${image.src}-640.webp 640w, ${image.src}-1024.webp 1024w, ${image.src}-1536.webp 1536w`}
+              sizes={section.layout === 'wide' ? '(min-width: 1280px) 760px, (min-width: 768px) 65vw, 100vw' : '(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw'}
+              width={image.width}
+              height={image.height}
+              alt={image.alt}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{image.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .case-editorial { display: grid; gap: clamp(4rem, 7vw, 6rem); }
+  .editorial-copy { max-width: 48rem; }
+  .editorial-eyebrow { margin-bottom: 1rem; color: #00748f; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  h4 { max-width: 42rem; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.18; text-wrap: balance; }
+  .editorial-paragraphs { display: grid; gap: 1.1rem; max-width: 44rem; margin-top: 1.5rem; color: #536071; font-size: 1rem; line-height: 1.85; }
+  .editorial-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  figure { display: flex; flex-direction: column; min-width: 0; }
+  figure img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .25rem; background: #f5f7f9; }
+  figcaption { margin-top: .85rem; color: #687080; font-size: .75rem; line-height: 1.65; }
+  .editorial-wide .editorial-images { grid-template-columns: 1.65fr 1fr; }
+  .editorial-wide figure img { flex-grow: 1; min-height: 0; }
+  .editorial-split { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; column-gap: clamp(2rem, 5vw, 5rem); }
+  .editorial-split .editorial-copy { order: 2; }
+  .editorial-split .editorial-images { order: 1; grid-template-columns: 1fr; margin-top: 0; }
+  @media (max-width: 767px) {
+    .editorial-images, .editorial-wide .editorial-images { grid-template-columns: 1fr; gap: 1.75rem; margin-top: 2rem; }
+    .editorial-split { grid-template-columns: 1fr; }
+    .editorial-split .editorial-copy { order: 0; }
+    .editorial-split .editorial-images { margin-top: 2rem; }
+    .editorial-wide figure img { flex-grow: 0; }
+  }
+</style>
