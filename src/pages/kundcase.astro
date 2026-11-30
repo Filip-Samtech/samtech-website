@@ -2,12 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import CustomerCase from '../components/CustomerCase.astro';
 import { customerCases } from '../data/customerCases';
+import { customerCaseImages } from '../data/customerCaseImages';
 ---
 
 <Layout
   title="Kundcase | Ahlsell, Steningevik & Harry B James | SamTech AB"
   description="Från Ahlsells huvudkontor till Steningevik och Harry B James. Se SamTechs kundcase inom mötesteknik, ljud, bild och styrsystem."
-  image="/kundcase/ahlsell-1280.webp"
+  image={customerCaseImages['/kundcase/ahlsell'].src}
 >
   <h1 class="sr-only">Kundcase – några av våra projekt</h1>
 

@@ -2,8 +2,6 @@ export interface CaseImage {
   src: string;
   alt: string;
   caption: string;
-  width: number;
-  height: number;
 }
 
 export interface CaseSection {
@@ -80,16 +78,12 @@ export const customerCases: CustomerCase[] = [
           {
             "src": "/kundcase/ahlsell-utbildningsrum",
             "alt": "Utbildningsrum på Ahlsells huvudkontor med bildskärmar, PTZ-kamera och takmikrofoner.",
-            "caption": "Utbildningsytan med bildskärmar och teknik anpassad för större grupper.",
-            "width": 1536,
-            "height": 1024
+            "caption": "Utbildningsytan med bildskärmar och teknik anpassad för större grupper."
           },
           {
             "src": "/kundcase/ahlsell-ptz-kamera",
             "alt": "Takmonterad PTZ-kamera i Ahlsells utbildningsrum.",
-            "caption": "PTZ-kameran kan riktas och zoomas efter mötets upplägg.",
-            "width": 1536,
-            "height": 1024
+            "caption": "PTZ-kameran kan riktas och zoomas efter mötets upplägg."
           }
         ]
       },
@@ -106,16 +100,12 @@ export const customerCases: CustomerCase[] = [
           {
             "src": "/kundcase/ahlsell-styrelserum",
             "alt": "Styrelserummet på Ahlsells huvudkontor med stor bildskärm, kamera och mötespanel vid det långa mötesbordet.",
-            "caption": "Styrelserummet med bildskärm, kamera och mötespanel samlade runt det stora mötesbordet.",
-            "width": 1536,
-            "height": 1024
+            "caption": "Styrelserummet med bildskärm, kamera och mötespanel samlade runt det stora mötesbordet."
           },
           {
             "src": "/kundcase/ahlsell-mindre-motesrum",
             "alt": "Mindre mötesrum med bildskärm, kamerabar och anslutning vid bordet.",
-            "caption": "Ett av de mindre rummen, med bildskärm och kamera placerade framför mötesbordet.",
-            "width": 1536,
-            "height": 1024
+            "caption": "Ett av de mindre rummen, med bildskärm och kamera placerade framför mötesbordet."
           }
         ]
       },
@@ -132,9 +122,7 @@ export const customerCases: CustomerCase[] = [
           {
             "src": "/kundcase/ahlsell-motespanel",
             "alt": "Mötespanel på ett konferensbord i ett av Ahlsells mötesrum.",
-            "caption": "Mötespanelen på bordet gör rummets funktioner tillgängliga för deltagarna.",
-            "width": 1536,
-            "height": 1024
+            "caption": "Mötespanelen på bordet gör rummets funktioner tillgängliga för deltagarna."
           }
         ]
       }

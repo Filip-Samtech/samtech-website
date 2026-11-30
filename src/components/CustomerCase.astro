@@ -1,6 +1,7 @@
 ---
 import type { CustomerCase } from '../data/customerCases';
 import CustomerCaseDetails from './CustomerCaseDetails.astro';
+import { customerCaseImages } from '../data/customerCaseImages';
 
 interface Props {
   project: CustomerCase;
@@ -9,7 +10,7 @@ interface Props {
 }
 
 const { project, index, nextProject } = Astro.props;
-const imageBase = `/kundcase/${project.slug}`;
+const image = customerCaseImages[`/kundcase/${project.slug}`];
 const storyId = `${project.slug}-om-projektet`;
 ---
 
@@ -17,11 +18,11 @@ const storyId = `${project.slug}-om-projektet`;
   <header class="case-hero">
     <img
       class="case-image"
-      src={`${imageBase}-1717.webp`}
-      srcset={`${imageBase}-720.webp 720w, ${imageBase}-1280.webp 1280w, ${imageBase}-1717.webp 1717w`}
-      sizes="100vw"
-      width="1717"
-      height="916"
+      src={image.src}
+      srcset={image.srcset}
+      sizes="(max-width: 639px) 234.375vw, max(100vw, clamp(900px, calc(187.5svh - 180px), 1740px))"
+      width={image.width}
+      height={image.height}
       alt={project.imageAlt}
       style={project.imagePositionMobile ? `--case-image-position-mobile: ${project.imagePositionMobile}` : undefined}
       loading={index === 0 ? 'eager' : 'lazy'}

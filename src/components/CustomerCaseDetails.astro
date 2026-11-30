@@ -1,5 +1,6 @@
 ---
 import type { CaseSection } from '../data/customerCases';
+import { customerCaseImages } from '../data/customerCaseImages';
 
 interface Props {
   sections: CaseSection[];
@@ -23,11 +24,11 @@ const { sections } = Astro.props;
         {section.images.map((image) => (
           <figure>
             <img
-              src={`${image.src}-1536.webp`}
-              srcset={`${image.src}-640.webp 640w, ${image.src}-1024.webp 1024w, ${image.src}-1536.webp 1536w`}
-              sizes={section.layout === 'wide' ? '(min-width: 1280px) 760px, (min-width: 768px) 65vw, 100vw' : '(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw'}
-              width={image.width}
-              height={image.height}
+              src={customerCaseImages[image.src].src}
+              srcset={customerCaseImages[image.src].srcset}
+              sizes={section.layout === 'wide' ? '(min-width: 1280px) 760px, (min-width: 768px) 65vw, calc(100vw - 40px)' : '(min-width: 1280px) 640px, (min-width: 768px) 50vw, calc(100vw - 40px)'}
+              width={customerCaseImages[image.src].width}
+              height={customerCaseImages[image.src].height}
               alt={image.alt}
               loading="lazy"
               decoding="async"
