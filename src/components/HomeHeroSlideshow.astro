@@ -1,0 +1,142 @@
+---
+import { customerCaseImages } from '../data/customerCaseImages';
+
+const slides = [
+  { key: '/kundcase/ahlsell-styrelserum', position: '52% 55%' },
+  { key: '/kundcase/ahlsell-utbildningsrum', position: '45% 60%' },
+  { key: '/kundcase/ahlsell-mindre-motesrum', position: '45% 55%' },
+  { key: '/kundcase/ahlsell-motespanel', position: '50% 60%' },
+];
+---
+
+<div class="hero-slideshow" data-hero-slideshow>
+  <div class="hero-slides" aria-hidden="true">
+    {slides.map(({ key, position }, index) => {
+      const image = customerCaseImages[key];
+      return (
+        <img
+          class="hero-slide"
+          data-hero-slide
+          data-active={index === 0 ? '' : undefined}
+          src={index === 0 ? image.src : undefined}
+          srcset={index === 0 ? image.srcset : undefined}
+          data-src={image.src}
+          data-srcset={image.srcset}
+          sizes="max(100vw, calc(150svh - 144px))"
+          width={image.width}
+          height={image.height}
+          style={`object-position: ${position}`}
+          alt=""
+          fetchpriority={index === 0 ? 'high' : 'low'}
+          decoding="async"
+        />
+      );
+    })}
+    <div class="hero-shade"></div>
+  </div>
+  <button class="slideshow-toggle" type="button" data-slideshow-toggle hidden>
+    Pausa bildspel
+  </button>
+</div>
+
+<style>
+  .hero-slideshow,
+  .hero-slides,
+  .hero-slide,
+  .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-slideshow { background: #e7e9eb; }
+  .hero-slides { overflow: hidden; }
+  .hero-slide { object-fit: cover; opacity: 0; transition: opacity 1.2s ease-in-out; }
+  .hero-slide[data-active] { opacity: 1; }
+  .hero-shade { background: rgb(255 255 255 / 0.5); }
+  .slideshow-toggle {
+    position: absolute;
+    right: clamp(1.25rem, 3vw, 3rem);
+    bottom: 1.5rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid rgb(20 27 45 / 0.15);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.9);
+    color: var(--color-sam-blue);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .slideshow-toggle:hover { background: white; }
+  .slideshow-toggle:focus-visible { outline: 3px solid var(--color-sam-cyan); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide { transition: none; }
+  }
+</style>
+
+<script>
+  const slideshow = document.querySelector<HTMLElement>('[data-hero-slideshow]');
+
+  if (slideshow) {
+    const images = [...slideshow.querySelectorAll<HTMLImageElement>('[data-hero-slide]')];
+    const toggle = slideshow.querySelector<HTMLButtonElement>('[data-slideshow-toggle]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeIndex = 0;
+    let paused = reducedMotion.matches;
+    let inView = true;
+    let timer: ReturnType<typeof setTimeout>;
+    let generation = 0;
+
+    const canPlay = () => !paused && inView && !document.hidden;
+    const loadImage = async (image: HTMLImageElement) => {
+      if (!image.hasAttribute('src')) {
+        image.srcset = image.dataset.srcset!;
+        image.src = image.dataset.src!;
+      }
+      try {
+        await image.decode();
+        return image.naturalWidth > 0;
+      } catch {
+        return false;
+      }
+    };
+
+    const schedule = () => {
+      clearTimeout(timer);
+      const currentGeneration = ++generation;
+      if (!canPlay()) return;
+
+      const nextIndex = (activeIndex + 1) % images.length;
+      // Prepare only the next photo, after the visible photo has loaded.
+      const ready = loadImage(images[activeIndex]).then(() => loadImage(images[nextIndex]));
+      timer = setTimeout(async () => {
+        if (await ready && canPlay() && currentGeneration === generation) {
+          images[activeIndex].removeAttribute('data-active');
+          images[nextIndex].setAttribute('data-active', '');
+          activeIndex = nextIndex;
+        }
+        if (currentGeneration === generation) schedule();
+      }, 6500);
+    };
+
+    const updateToggle = () => {
+      if (toggle) toggle.textContent = paused ? 'Spela bildspel' : 'Pausa bildspel';
+    };
+    if (toggle) {
+      toggle.hidden = false;
+      updateToggle();
+      toggle.addEventListener('click', () => {
+        paused = !paused;
+        updateToggle();
+        schedule();
+      });
+    }
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) paused = true;
+      updateToggle();
+      schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }).observe(slideshow);
+    schedule();
+  }
+</script>
